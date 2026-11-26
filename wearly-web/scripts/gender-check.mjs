@@ -144,7 +144,7 @@ try {
     );
     await page.keyboard.press('Escape');
     if (choice.id === 'woman') {
-      await navigate(page, '/');
+      await navigate(page, '/studio');
       await chooseOccasion(page, 'Wedding');
       await page
         .getByRole('button', { name: 'Style my outfit', exact: true })
@@ -238,7 +238,7 @@ try {
         'Edited gender survives reload',
         (await state(page)).profile.gender === 'man',
       );
-      await navigate(page, '/');
+      await navigate(page, '/studio');
       check(
         'Edited profile updates studio character',
         decodeURIComponent(

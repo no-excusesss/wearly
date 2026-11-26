@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Wearly — Your personal wardrobe',
     short_name: 'Wearly',
     description: 'Style what you own. Plan what comes next.',
-    start_url: '/',
+    start_url: '/studio',
     display: 'standalone',
     background_color: '#f6f8fb',
     theme_color: '#182235',

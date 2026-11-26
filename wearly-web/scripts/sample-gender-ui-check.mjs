@@ -33,7 +33,7 @@ try {
     check(`${gender}: repeat import has no duplicates`, await page.locator('.wardrobe-card').count() === count);
     await page.reload({ waitUntil: 'networkidle' });
     check(`${gender}: correct samples survive reload`, await page.locator('.wardrobe-card').count() === count);
-    await page.goto(base, { waitUntil: 'networkidle' });
+    await page.goto(base + '/studio', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Style my outfit', exact: true }).click();
     await page.locator('#styled-result').waitFor();
     if (gender === 'woman') check('Woman recommendations exclude masculine samples', !/polo|chinos|charcoal tailored blazer|Oxford|derby|black leather loafers/i.test(await page.locator('#styled-result').innerText()));

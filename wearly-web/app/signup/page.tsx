@@ -49,7 +49,7 @@ export default function SignUpPage() {
         password,
         gender,
       });
-      router.replace('/');
+      router.replace('/studio');
     } catch (cause) {
       setError(
         cause instanceof Error

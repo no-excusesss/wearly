@@ -80,7 +80,7 @@ try {
   await malePage.getByRole('button', { name: 'Dresses', exact: true }).click();
   const maleDressDefaultsHidden = await malePage.getByRole('heading', { name: 'No pieces found' }).isVisible();
 
-  await malePage.goto(baseURL, { waitUntil: 'networkidle' });
+  await malePage.goto(baseURL + '/studio', { waitUntil: 'networkidle' });
   if (process.env.STUDIO_SCREENSHOT) await malePage.screenshot({ path: process.env.STUDIO_SCREENSHOT, fullPage: true });
   const wardrobeSections = malePage.getByRole('button', { name: 'Wardrobe sections' });
   await wardrobeSections.click();
@@ -151,7 +151,7 @@ try {
       moods: [],
     }));
   });
-  await womanPage.goto(baseURL, { waitUntil: 'networkidle' });
+  await womanPage.goto(baseURL + '/studio', { waitUntil: 'networkidle' });
   await womanPage.getByRole('button', { name: 'Occasion', exact: true }).click();
   await womanPage.getByRole('option', { name: /Wedding/ }).click();
   await womanPage.getByRole('button', { name: 'Style my outfit' }).click();

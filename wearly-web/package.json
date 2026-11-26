@@ -27,7 +27,8 @@
     "test:redesign": "node scripts/redesign-check.mjs",
     "test:samples": "node scripts/sample-wardrobe-check.mjs",
     "test:layout-refinement": "node scripts/layout-refinement-check.mjs",
-    "test:compact": "node scripts/compact-controls-check.mjs"
+    "test:compact": "node scripts/compact-controls-check.mjs",
+    "test:landing": "node scripts/landing-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

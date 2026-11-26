@@ -106,7 +106,7 @@ try {
       .click();
     await page.getByRole('dialog', { name: /^Swap / }).waitFor();
   };
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/studio', { waitUntil: 'networkidle' });
   await chooseOccasion('Gym');
   await style();
   await page

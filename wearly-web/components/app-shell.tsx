@@ -20,13 +20,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { isAuthReady, isAuthenticated } = useWearly();
   const isAuthRoute = authRoutes.includes(pathname);
+  const isPublicRoute = pathname === '/';
 
   useEffect(() => {
     if (!isAuthReady) return;
-    if (!isAuthenticated && !isAuthRoute) router.replace('/signin');
+    if (!isAuthenticated && !isAuthRoute && !isPublicRoute) router.replace('/signin');
     if (isAuthenticated && ['/signin', '/signup'].includes(pathname))
-      router.replace('/');
-  }, [isAuthReady, isAuthenticated, isAuthRoute, router]);
+      router.replace('/studio');
+  }, [isAuthReady, isAuthenticated, isAuthRoute, isPublicRoute, pathname, router]);
+
+  // The public homepage renders immediately, including before auth hydration.
+  if (isPublicRoute) return <>{children}</>;
 
   if (!isAuthReady || (!isAuthenticated && !isAuthRoute)) {
     return (

@@ -40,7 +40,7 @@ try {
 
   for (const size of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 768, height: 1024 }]) {
     await page.setViewportSize(size);
-    await page.goto(base, { waitUntil: 'networkidle' });
+    await page.goto(base + '/studio', { waitUntil: 'networkidle' });
     const stage = page.locator('.style-stage');
     const initial = await stage.boundingBox();
     check(`${size.width}: studio is compact`, initial.height <= 620);
@@ -57,11 +57,11 @@ try {
     await page.screenshot({ path: `artifacts/refinement/studio-${size.width}.png`, fullPage: false });
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ['/', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
+  for (const route of ['/studio', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
     await page.goto(base + route, { waitUntil: 'networkidle' });
     check(`${route}: no mobile horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    if (route === '/') check('Mobile garment rail does not clip the tops or bottoms of cards', await page.locator('.stage-garment').evaluateAll(nodes => { const rail = document.querySelector('.stage-outfit').getBoundingClientRect(); return nodes.every(node => { const r = node.getBoundingClientRect(); return r.top >= rail.top && r.bottom <= rail.bottom; }); }));
-    await page.screenshot({ path: `artifacts/refinement/${route === '/' ? 'studio' : route.slice(1)}-mobile.png`, fullPage: true });
+    if (route === '/studio') check('Mobile garment rail does not clip the tops or bottoms of cards', await page.locator('.stage-garment').evaluateAll(nodes => { const rail = document.querySelector('.stage-outfit').getBoundingClientRect(); return nodes.every(node => { const r = node.getBoundingClientRect(); return r.top >= rail.top && r.bottom <= rail.bottom; }); }));
+    await page.screenshot({ path: `artifacts/refinement/${route === '/studio' ? 'studio' : route.slice(1)}-mobile.png`, fullPage: true });
   }
   check('No runtime errors', errors.length === 0);
   console.log(`PASS: ${checks} sample import, stable hover, independent scroll and responsive layout assertions.`);

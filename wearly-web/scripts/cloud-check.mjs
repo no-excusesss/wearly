@@ -53,7 +53,7 @@ try {
   await page
     .getByRole('button', { name: 'Create my account', exact: true })
     .click();
-  await page.waitForURL(`${base}/`);
+  await page.waitForURL(`${base}/studio`);
   await page.getByText('Private wardrobe · Cloud up to date').waitFor();
   check(
     'Cloud account uses HttpOnly session',
@@ -116,7 +116,7 @@ try {
   await second.getByLabel('Email address', { exact: true }).fill(profile.email);
   await second.getByLabel('Password', { exact: true }).fill(profile.password);
   await second.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await second.waitForURL(`${base}/`);
+  await second.waitForURL(`${base}/studio`);
   await second.goto(`${base}/wardrobe`, { waitUntil: 'networkidle' });
   check(
     'Second device receives cloud item changes',
@@ -169,7 +169,7 @@ try {
   await other
     .getByRole('button', { name: 'Create my account', exact: true })
     .click();
-  await other.waitForURL(`${base}/`);
+  await other.waitForURL(`${base}/studio`);
   await other.goto(`${base}/wardrobe`, { waitUntil: 'networkidle' });
   check(
     'Other account cannot see changed wardrobe',
@@ -204,7 +204,7 @@ try {
   await page.getByLabel('Email address', { exact: true }).fill(profile.email);
   await page.getByLabel('Password', { exact: true }).fill('Recovered-password');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await page.waitForURL(`${base}/`);
+  await page.waitForURL(`${base}/studio`);
   check('Recovery UI and new-password sign-in work', true);
   console.log(
     `PASS: ${checks} browser cloud-session, account isolation and two-device conflict assertions (test API).`,

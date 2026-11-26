@@ -116,7 +116,7 @@ export function WardrobeCard({
                 <option value="unavailable">Unavailable</option>
               </select>
             </label>
-            <Link href={`/?item=${encodeURIComponent(item.id)}`}>
+            <Link href={`/studio?item=${encodeURIComponent(item.id)}`}>
               Style this piece
             </Link>
           </div>

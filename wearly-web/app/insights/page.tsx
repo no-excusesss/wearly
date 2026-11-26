@@ -82,14 +82,14 @@ export default function InsightsPage() {
             <em>might already be here.</em>
           </h2>
           <p>Give the pieces you wear least a fresh combination.</p>
-          <Link className="button button-dark" href="/?rediscover=true">
+          <Link className="button button-dark" href="/studio?rediscover=true">
             Style my overlooked pieces <ArrowUpRight size={18} />
           </Link>
         </div>
         <div className="rediscover-grid">
           {neglected.map((item) => (
             <Link
-              href={`/?item=${encodeURIComponent(item.id)}&rediscover=true`}
+              href={`/studio?item=${encodeURIComponent(item.id)}&rediscover=true`}
               key={item.id}
             >
               <div>

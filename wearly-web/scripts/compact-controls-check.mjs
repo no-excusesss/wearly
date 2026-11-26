@@ -21,7 +21,7 @@ try {
   }
   await page.goto(base + '/wardrobe', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Import sample wardrobe', exact: true }).click();
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/studio', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Style my outfit', exact: true }).click();
   await page.locator('#styled-result').waitFor();
   await audit('Generated outfit');
@@ -31,10 +31,10 @@ try {
   await page.locator('#styled-result').getByRole('button', { name: 'Save look', exact: true }).click();
   for (const size of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(size);
-    for (const route of ['/', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
+    for (const route of ['/studio', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
       await page.goto(base + route, { waitUntil: 'networkidle' });
       await audit(`${size.width} ${route}`);
-      if (route === '/') {
+      if (route === '/studio') {
         check(`${size.width}: compact chips`, await page.locator('.studio-chips .chip').evaluateAll(nodes => nodes.every(n => n.getBoundingClientRect().height <= 36)));
         check(`${size.width}: compact primary action`, (await page.locator('.style-button').boundingBox()).height === 40);
         check(`${size.width}: compact depth toggle`, (await page.locator('.stage-depth-toggle').boundingBox()).height <= 36);
@@ -57,8 +57,8 @@ try {
         await page.getByRole('button', { name: 'Edit personal details', exact: true }).click();
         await audit(`${size.width} account dialog`);
       }
-      if (route === '/') await page.locator('.studio-control-scroll').evaluate(n => { n.scrollTop = 0; });
-      await page.screenshot({ path: `artifacts/compact/${route === '/' ? 'studio' : route.slice(1)}-${size.width}.png`, fullPage: true });
+      if (route === '/studio') await page.locator('.studio-control-scroll').evaluate(n => { n.scrollTop = 0; });
+      await page.screenshot({ path: `artifacts/compact/${route === '/studio' ? 'studio' : route.slice(1)}-${size.width}.png`, fullPage: true });
     }
   }
   const auth = await browser.newContext();

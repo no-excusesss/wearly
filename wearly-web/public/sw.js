@@ -1,11 +1,12 @@
 /* Only public application resources. Never cache authenticated API responses. */
-const CACHE = 'wearly-shell-v3';
+const CACHE = 'wearly-shell-v4';
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
       const pages = [
         '/',
+        '/studio',
         '/wardrobe',
         '/history',
         '/saved',

@@ -46,7 +46,7 @@ try {
   await page
     .getByRole('button', { name: 'Create my account', exact: true })
     .click();
-  await page.waitForURL(`${base}/`);
+  await page.waitForURL(`${base}/studio`);
   await page.getByText('Private wardrobe · Cloud up to date').waitFor();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

@@ -213,7 +213,7 @@ export default function PlannerPage() {
               <Plus size={18} /> Schedule outfit
             </button>
             {!outfits.length && (
-              <Link className="text-action" href="/">
+              <Link className="text-action" href="/studio">
                 Create your first look in the studio ↗
               </Link>
             )}

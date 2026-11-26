@@ -32,7 +32,7 @@ export default function SignInPage() {
         email: String(form.get('email')),
         password: String(form.get('password')),
       });
-      router.replace('/');
+      router.replace('/studio');
     } catch (cause) {
       setError(
         cause instanceof Error ? cause.message : 'We could not sign you in.',

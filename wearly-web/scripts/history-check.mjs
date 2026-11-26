@@ -93,7 +93,7 @@ try {
   await newPage.getByRole('link', { name: 'Open styling studio' }).click();
   await newPage.goto(`${baseURL}/wardrobe`, { waitUntil: 'networkidle' });
   await newPage.getByRole('button', { name: 'Import sample wardrobe', exact: true }).click();
-  await newPage.goto(baseURL, { waitUntil: 'networkidle' });
+  await newPage.goto(baseURL + '/studio', { waitUntil: 'networkidle' });
   await newPage.getByRole('button', { name: 'Style my outfit', exact: true }).click();
   await newPage.getByRole('button', { name: 'Wear this look', exact: true }).click();
   const actualWearDate = await newPage.evaluate(() => JSON.parse(localStorage.getItem('wearly-web-state')).outfits[0].wornAt);

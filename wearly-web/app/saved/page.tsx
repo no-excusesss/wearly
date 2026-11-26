@@ -35,7 +35,7 @@ export default function SavedPage() {
           </span>
           <h2>No saved looks yet</h2>
           <p>Style a new outfit and save the combinations you love.</p>
-          <Link className="button button-dark" href="/">
+          <Link className="button button-dark" href="/studio">
             <Sparkles size={17} /> Open styling studio
           </Link>
         </section>

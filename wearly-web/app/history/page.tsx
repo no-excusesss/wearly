@@ -321,7 +321,7 @@ export default function HistoryPage() {
               Clear filters
             </button>
           ) : (
-            <Link className="button button-dark" href="/">
+            <Link className="button button-dark" href="/studio">
               <Sparkles size={17} /> Open styling studio
             </Link>
           )}

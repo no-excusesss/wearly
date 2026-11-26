@@ -118,7 +118,7 @@ try {
   await page.getByLabel('Email address', { exact: true }).fill(profile.email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await page.waitForURL(`${baseURL}/`);
+  await page.waitForURL(`${baseURL}/studio`);
   check('localAccountAvatarSurvivesSignIn', (await readState(page)).profile.avatarUrl === uploadedPhoto);
   check('noRuntimeErrors', errors.length === 0);
   await context.close();

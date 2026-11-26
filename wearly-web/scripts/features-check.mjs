@@ -95,7 +95,7 @@ try {
       (entry) => entry.name === 'my white training shoes' && !entry.isDefault,
     ),
   );
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/studio', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Occasion', exact: true }).click();
   await page.getByRole('option').filter({ hasText: 'Casual' }).click();
   await page.route('https://geocoding-api.open-meteo.com/**', (route) =>
@@ -235,7 +235,7 @@ try {
   check('Reminder setting saved', (await state()).settings.reminders === true);
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ['/planner', '/insights', '/wardrobe', '/profile', '/']) {
+  for (const route of ['/planner', '/insights', '/wardrobe', '/profile', '/studio']) {
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
     check(
       `No horizontal overflow at mobile ${route}`,

@@ -9,7 +9,7 @@ import { useWearly } from './app-provider';
 import { ProfileAvatar } from './profile-avatar';
 
 const primaryNav = [
-  { href: '/', label: 'Styling studio', icon: Sparkles },
+  { href: '/studio', label: 'Styling studio', icon: Sparkles },
   { href: '/wardrobe', label: 'My wardrobe', icon: Shirt },
   { href: '/saved', label: 'Saved looks', icon: Bookmark },
   { href: '/planner', label: 'Outfit planner', icon: CalendarDays },
@@ -17,7 +17,7 @@ const primaryNav = [
   { href: '/insights', label: 'Wardrobe insights', icon: ChartNoAxesCombined },
 ];
 function isActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname.startsWith(href);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Sidebar() {

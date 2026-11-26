@@ -22,7 +22,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '/wardrobe', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Import sample wardrobe', exact: true }).click();
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/studio', { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Same wardrobe. New energy.' }).waitFor();
   check('Actual wardrobe is the default preview', await page.getByRole('button', { name: 'Your outfit', exact: true }).getAttribute('aria-pressed') === 'true');
   check('Default outfit contains at least three pieces', await page.locator('.stage-garment').count() >= 3);
@@ -50,11 +50,11 @@ try {
     await page.screenshot({ path: `artifacts/redesign/${route.slice(1)}-desktop.png`, fullPage: true });
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of ['/', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
+  for (const route of ['/studio', '/wardrobe', '/saved', '/history', '/planner', '/insights', '/profile']) {
     await page.goto(base + route, { waitUntil: 'networkidle' });
     check(`${route} has no mobile overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     check(`${route} mobile navigation is fully onscreen`, await page.locator('.mobile-nav').evaluate(node => { const rect = node.getBoundingClientRect(); return rect.left >= 0 && rect.right <= innerWidth + 1 && rect.bottom <= innerHeight + 1; }));
-    await page.screenshot({ path: `artifacts/redesign/${route === '/' ? 'studio' : route.slice(1)}-mobile.png`, fullPage: true });
+    await page.screenshot({ path: `artifacts/redesign/${route === '/studio' ? 'studio' : route.slice(1)}-mobile.png`, fullPage: true });
   }
   await page.getByRole('button', { name: 'More navigation' }).click();
   const dialog = page.getByRole('dialog', { name: 'Your style space' });
@@ -62,7 +62,7 @@ try {
   await page.keyboard.press('Escape');
   check('Escape restores navigation focus', await page.getByRole('button', { name: 'More navigation' }).evaluate(node => node === document.activeElement));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/studio', { waitUntil: 'networkidle' });
   check('Reduced motion removes garment transforms', await page.locator('.stage-garment').first().evaluate(node => getComputedStyle(node).transform === 'none'));
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.screenshot({ path: 'artifacts/redesign/studio-tablet.png', fullPage: true });
@@ -79,7 +79,7 @@ try {
   const fallbackPage = await fallback.newPage();
   await fallbackPage.goto(base + '/wardrobe', { waitUntil: 'networkidle' });
   await fallbackPage.getByRole('button', { name: 'Import sample wardrobe', exact: true }).click();
-  await fallbackPage.goto(base, { waitUntil: 'networkidle' });
+  await fallbackPage.goto(base + '/studio', { waitUntil: 'networkidle' });
   check('No-WebGL fallback remains usable', await fallbackPage.locator('.stage-garment').count() >= 3 && await fallbackPage.getByRole('button', { name: 'Style my outfit', exact: true }).isEnabled());
   await fallbackPage.getByRole('link', { name: 'Set the vibe' }).click();
   check('Mobile shortcut reaches styling controls', await fallbackPage.locator('#style-controls').evaluate(node => node.getBoundingClientRect().top < innerHeight));

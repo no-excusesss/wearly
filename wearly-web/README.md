@@ -96,3 +96,5 @@ npm run test:manual-add
 Compact controls are shared globally in `app/controls.css`: desktop buttons and fields are 36px, primary actions 40px, chips and icon controls 32px. Mobile fields/buttons are 40px, chips/icons 36px. Two-line pickers use 44px to fit their secondary labels. `npm run test:compact` audits pages, authentication forms and dialogs at desktop/mobile widths.
 
 See [hosting Wearly](docs/hosting.md) for deploying both folders from one repository using Vercel, Render and PostgreSQL.
+
+The public homepage is `/`. The authenticated styling workspace is `/studio`; signup and signin redirect there. Existing wardrobe item and rediscovery links target the studio. `npm run test:landing` checks public access, the six sample preview combinations, keyboard FAQs, small screens, guest protection and member navigation. The public preview never imports sample items into an account.
