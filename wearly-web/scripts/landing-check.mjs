@@ -19,6 +19,7 @@ try {
   check('Landing has no app sidebar or mobile app navigation', await page.locator('.sidebar, .mobile-nav').count() === 0);
   check('All three product steps are present', await page.locator('.lp-step').count() === 3);
   check('Demo is explicitly marked as sample content', await page.getByText('Sample wardrobe', { exact: true }).isVisible());
+  check('Preview omits the decorative orbit, pedestal and sticker', await page.locator('.lp-look-orbit, .lp-look-platform, .lp-scene-sticker').count() === 0);
   check('Mixed preview is the default', await page.getByRole('group', { name: 'Preview style' }).getByRole('button', { name: 'Mixed', exact: true }).getAttribute('aria-pressed') === 'true');
   check('Both complete sample looks are visible on first visit', await page.locator('.lp-mixed-look').count() === 2 && await page.locator('.lp-outfit-piece').count() === 6);
   check('Editorial photography includes a man and a woman', await page.locator('.lp-perspective-photo img[alt*="a man"]').count() === 1 && await page.locator('.lp-perspective-photo img[alt*="a woman"]').count() === 1);

@@ -48,7 +48,7 @@ function SamplePhoto({ id, priority = false }: { id: string; priority?: boolean 
 function OutfitPieces({ ids, priority }: { ids: string[]; priority: boolean }) {
   return ids.map((id, index) => {
     const item = seedWardrobe.find(piece => piece.id === `default-${id}`)!;
-    return <figure className="lp-outfit-piece" key={id}>
+    return <figure className="lp-outfit-piece" key={id} title={item.name}>
       <div className="lp-piece-photo"><SamplePhoto id={id} priority={priority && index === 0} /></div>
       <figcaption><small>{item.category}</small><strong>{item.name}</strong></figcaption>
     </figure>;
@@ -67,14 +67,12 @@ function OutfitPreview() {
         {occasions.map(entry => <button type="button" key={entry.id} onClick={() => setOccasion(entry.id)} aria-pressed={occasion === entry.id}>{entry.label}</button>)}
       </div>
       <div className="lp-look-scene">
-        <div className="lp-look-orbit" aria-hidden="true" /><div className="lp-look-platform" aria-hidden="true" />
         {presentation === 'mixed' ? <div className="lp-mixed-preview" key={`${occasion}-mixed`}>
           {(['masculine', 'feminine'] as const).map(style => <section className="lp-mixed-look" key={style} aria-label={`${style === 'masculine' ? 'Masculine' : 'Feminine'} sample outfit`}>
             <h3>{style === 'masculine' ? 'Masculine edit' : 'Feminine edit'}</h3>
             <div className="lp-mixed-pieces"><OutfitPieces ids={examples[style][occasion]} priority={occasion === 'work'} /></div>
           </section>)}
         </div> : <div className="lp-outfit" key={`${occasion}-${presentation}`}><OutfitPieces ids={examples[presentation][occasion]} priority={occasion === 'work'} /></div>}
-        <span className="lp-scene-sticker"><WandSparkles size={15} /> Restyle. Rewear. Repeat.</span>
       </div>
       <div className="lp-demo-bottom">
         <div className="lp-presentation" role="group" aria-label="Preview style">
