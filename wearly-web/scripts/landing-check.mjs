@@ -19,11 +19,14 @@ try {
   check('Landing has no app sidebar or mobile app navigation', await page.locator('.sidebar, .mobile-nav').count() === 0);
   check('All three product steps are present', await page.locator('.lp-step').count() === 3);
   check('Demo is explicitly marked as sample content', await page.getByText('Sample wardrobe', { exact: true }).isVisible());
-  for (const style of ['Feminine', 'Masculine']) {
+  check('Mixed preview is the default', await page.getByRole('group', { name: 'Preview style' }).getByRole('button', { name: 'Mixed', exact: true }).getAttribute('aria-pressed') === 'true');
+  check('Both complete sample looks are visible on first visit', await page.locator('.lp-mixed-look').count() === 2 && await page.locator('.lp-outfit-piece').count() === 6);
+  check('Editorial photography includes a man and a woman', await page.locator('.lp-perspective-photo img[alt*="a man"]').count() === 1 && await page.locator('.lp-perspective-photo img[alt*="a woman"]').count() === 1);
+  for (const style of ['Mixed', 'Feminine', 'Masculine']) {
     await page.getByRole('group', { name: 'Preview style' }).getByRole('button', { name: style, exact: true }).click();
     for (const occasion of ['Work', 'Off duty', 'Dinner']) {
       await page.getByRole('group', { name: 'Preview occasion' }).getByRole('button', { name: occasion, exact: true }).click();
-      check(`${style} ${occasion} has three actual wardrobe pieces`, await page.locator('.lp-outfit-piece').count() === 3 && await page.locator('.lp-outfit-piece strong').evaluateAll(nodes => nodes.every(n => n.textContent.trim().length > 3)));
+      check(`${style} ${occasion} has complete sample looks`, await page.locator('.lp-outfit-piece').count() === (style === 'Mixed' ? 6 : 3) && await page.locator('.lp-outfit-piece strong').evaluateAll(nodes => nodes.every(n => n.textContent.trim().length > 3)));
     }
   }
   check('Public demo never imports a wardrobe into browser storage', await page.evaluate(() => !JSON.parse(localStorage.getItem('wearly-web-state') ?? 'null')?.wardrobe?.length));
@@ -42,8 +45,8 @@ try {
     check(`${size.width}: navbar remains pinned while scrolling`, await page.locator('.lp-header').evaluate(node => Math.abs(node.getBoundingClientRect().top) <= 1));
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     check(`${size.width}: hero actions retain compact standard size`, await page.locator('.lp-hero-actions .button').evaluate(node => node.getBoundingClientRect().height <= 40));
-    await page.locator('.lp-perspective-photo img').scrollIntoViewIfNeeded();
-    await page.locator('.lp-perspective-photo img').evaluate(img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((resolve, reject) => { img.addEventListener('load', resolve, {once:true}); img.addEventListener('error', () => reject(new Error('Inspiration image failed')), {once:true}); }));
+    await page.locator('.lp-perspective-photo img').first().scrollIntoViewIfNeeded();
+    await page.locator('.lp-perspective-photo img').evaluateAll(images => Promise.all(images.map(img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((resolve, reject) => { img.addEventListener('load', resolve, {once:true}); img.addEventListener('error', () => reject(new Error('Inspiration image failed')), {once:true}); }))));
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.screenshot({ path: `artifacts/landing/home-${size.width}.png`, fullPage: true });
     check(`${size.width}: all demo clothing remains visible`, await page.locator('.lp-outfit-piece').evaluateAll(nodes => { const scene = document.querySelector('.lp-demo').getBoundingClientRect(); return nodes.every(node => { const r = node.getBoundingClientRect(); return r.left >= scene.left + 2 && r.right <= scene.right - 2; }); }));
