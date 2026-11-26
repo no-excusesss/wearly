@@ -14,7 +14,7 @@ Push the parent project to a private GitHub repository. Include both apps' packa
 
 ## 2. Create the database
 
-Prisma Postgres is also supported without installing Prisma ORM. Create a database in your signed-in Prisma Console, near your backend region. Under **Connect to your database**, generate and copy both PostgreSQL connection strings. On the Render backend set `DATABASE_URL` to the pooled URL and `DIRECT_URL` to the direct URL. Keep `sslmode=require` on both. The app uses DATABASE_URL; `npm run db:setup` uses DIRECT_URL when set. Use PostgreSQL URLs (`postgres://` or `postgresql://`), not an Accelerate `prisma+postgres://` URL. These credentials belong only in backend environment variables. See [Prisma's connection guide](https://www.prisma.io/docs/postgres/database/connecting-to-your-database).
+Prisma Postgres is also supported. Prisma ORM 7 is installed in the backend, and `npm run build` generates its client before compiling. Create a database in your signed-in Prisma Console, near your backend region. Under **Connect to your database**, generate and copy both PostgreSQL connection strings. On the Render backend set `DATABASE_URL` to the pooled URL and `DIRECT_URL` to the direct URL. Keep `sslmode=require` on both. The app uses DATABASE_URL; `npm run db:setup` uses DIRECT_URL when set. Use PostgreSQL URLs (`postgres://` or `postgresql://`), not an Accelerate `prisma+postgres://` URL. These credentials belong only in backend environment variables. See [Prisma's connection guide](https://www.prisma.io/docs/postgres/database/connecting-to-your-database).
 
 Create Render Postgres in the same region as the backend. Copy its internal database URL into the backend's DATABASE_URL environment variable. Local DBngin/Postgres databases and accounts are not transferred automatically. Use a separate database migration/export if you need to move existing accounts.
 
@@ -78,3 +78,5 @@ Official references:
 - [Render monorepo services](https://render.com/docs/monorepo-support)
 - [Render Express deployment](https://render.com/docs/deploy-node-express-app)
 - [Render Postgres connections](https://render.com/docs/postgresql-creating-connecting)
+
+See [backend Prisma documentation](../../wearly-backend/prisma/README.md) for typed model queries and baselining an existing database before adopting Prisma migrations. The current Render startup command remains compatible.

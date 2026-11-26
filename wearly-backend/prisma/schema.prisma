@@ -1,0 +1,97 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                 String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  email              String          @unique
+  gender             String          @default("nonbinary")
+  avatarUrl          String?         @map("avatar_url")
+  provider           String          @default("email")
+  passwordHash       String?         @map("password_hash")
+  googleSub          String?         @unique @map("google_sub")
+  stylePreferences   String[]        @default([]) @map("style_preferences")
+  moodPreferences    String[]        @default([]) @map("mood_preferences")
+  onboardingComplete Boolean?        @default(false) @map("onboarding_complete")
+  createdAt          DateTime?       @default(now()) @map("created_at") @db.Timestamptz(6)
+  wardrobeItems      WardrobeItem[]
+  outfits            Outfit[]
+  sessions           Session[]
+  passwordResets     PasswordReset[]
+  appState           AppState?
+
+  // The extra partial users_google_sub_idx stays in the SQL baseline.
+  @@map("users")
+}
+
+model WardrobeItem {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String?   @map("user_id") @db.Uuid
+  name      String
+  imageUri  String    @map("image_uri")
+  category  String
+  color     String
+  style     String?
+  season    String?
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId], map: "wardrobe_items_user_id_idx")
+  @@map("wardrobe_items")
+}
+
+model Outfit {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String?   @map("user_id") @db.Uuid
+  occasion    String
+  moods       String[]  @default([])
+  items       Json?     @default("[]") @db.JsonB
+  signature   String?
+  explanation String?
+  status      String    @default("recommended")
+  saved       Boolean?  @default(false)
+  createdAt   DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId], map: "outfits_user_id_idx")
+  @@index([userId, signature, createdAt(sort: Desc)], map: "outfits_signature_idx")
+  @@map("outfits")
+}
+
+model Session {
+  tokenHash String   @id @map("token_hash")
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId], map: "sessions_user_idx")
+  @@map("sessions")
+}
+
+model PasswordReset {
+  tokenHash String   @id @map("token_hash")
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("password_resets")
+}
+
+model AppState {
+  userId    String   @id @map("user_id") @db.Uuid
+  state     Json     @default("{}") @db.JsonB
+  revision  Int      @default(0)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("app_states")
+}

@@ -2,6 +2,8 @@
 
 This is the local backend API for the WEARLY Expo and Next.js apps.
 
+Prisma ORM 7 and its PostgreSQL adapter are installed. Models map the existing tables, and the client is available in `src/prisma.ts`. See [Prisma setup and migrations](prisma/README.md). `npm run build` generates Prisma Client before compiling; the existing API SQL queries and startup command continue to work.
+
 ## First-time setup
 
 1. Make sure DBngin PostgreSQL is running.

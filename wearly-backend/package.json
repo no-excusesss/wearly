@@ -8,18 +8,28 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test:security": "tsx scripts/security-check.ts",
-    "db:setup": "tsx scripts/setup-db.ts"
+    "db:setup": "tsx scripts/setup-db.ts",
+    "predev": "prisma generate",
+    "prebuild": "prisma generate",
+    "pretypecheck": "prisma generate",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:studio": "prisma studio",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "test:prisma": "tsx scripts/prisma-check.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "pg": "^8.23.0"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -28,8 +38,14 @@
     "@types/node": "^26.5.1",
     "@types/pg": "^8.23.1",
     "pg-mem": "^3.0.14",
-    "tsx": "^4.23.13",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.5"
+    }
+  }
 }
