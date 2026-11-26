@@ -1,0 +1,192 @@
+/* Shared compact control scale. This is loaded after page styles so every
+   screen, dialog and picker uses the same dimensions. */
+:root {
+  --control-height: 36px;
+  --control-primary: 40px;
+  --control-small: 32px;
+  --control-radius: 8px;
+  --control-font: 14px;
+}
+
+:root body :is(.button, .studio-page .fit-controls .style-button,
+  .wardrobe-editor .modal-actions .button, .account-dialog .details-save-button,
+  .swap-picker .button, .result-actions .button, .wardrobe-item-tools a,
+  .sync-strip button, .logout-button, .text-action, .details-retry,
+  .swap-selected .swap-change-piece, .piece-tools button, .feedback-bar button) {
+  min-height: var(--control-height);
+  height: auto;
+  padding: 7px 12px;
+  gap: 6px;
+  border-radius: var(--control-radius);
+  font-size: var(--control-font);
+  line-height: 20px;
+}
+:root body :is(.auth-submit, .studio-page .fit-controls .style-button,
+  .account-dialog .details-save-button) {
+  min-height: var(--control-primary);
+  padding-block: 9px;
+}
+:root body .button-accent { box-shadow: 0 2px 0 #b3422c; }
+:root body :is(.button, .wardrobe-item-tools a, .text-action) > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+:root body :is(.chip, .studio-chips .chip, .view-tabs button,
+  .auth-row .text-button, .feature-route-links a) {
+  min-height: var(--control-small);
+  height: auto;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 20px;
+}
+:root body .chip { border-radius: 18px; }
+:root body :is(.icon-button, .floating-button, .outfit-actions .icon-button,
+  .stage-step, .swap-close, .auth-field button) {
+  width: var(--control-small);
+  height: var(--control-small);
+  min-width: var(--control-small);
+  min-height: var(--control-small);
+  padding: 0;
+  flex-shrink: 0;
+}
+:root body :is(.icon-button, .floating-button, .stage-step, .swap-close,
+  .auth-field button) > svg { width: 17px; height: 17px; }
+:root body .stage-depth-toggle {
+  min-height: var(--control-small);
+  padding: 5px 9px;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 20px;
+}
+:root body .stage-depth-toggle svg { width: 14px; height: 14px; }
+:root body .view-tabs { padding: 3px; }
+
+/* Include native fields in every form, including nested weather, trip,
+   password, profile, history and wardrobe editor forms. */
+:root body :is(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']):not([type='color']):not(.auth-field input), select) {
+  height: var(--control-height);
+  min-height: var(--control-height);
+  padding: 7px 10px;
+  border-radius: var(--control-radius);
+  font-size: var(--control-font);
+  line-height: 20px;
+}
+:root body select { padding-right: 30px !important; background-position: right 9px center; }
+:root body textarea {
+  min-height: 80px;
+  padding: 8px 10px;
+  border-radius: var(--control-radius);
+  font-size: var(--control-font);
+  line-height: 1.5;
+}
+:root body .auth-field > div {
+  height: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0 8px 0 10px;
+  gap: 7px;
+  border-radius: var(--control-radius);
+}
+:root body .auth-field input {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+}
+:root body .auth-field > div > svg { width: 17px; height: 17px; }
+:root body .swap-search { min-height: var(--control-height); padding: 0 10px; border-radius: var(--control-radius); }
+:root body :is(.search-field, .swap-search) input { padding-inline: 0; }
+:root body :is(.field > span, .auth-field > span, .fit-input-label > span,
+  .occasion-picker-label, .fit-control-label label, .gender-fieldset legend) {
+  font-size: 13px;
+  line-height: 1.4;
+}
+:root body :is(.field, .fit-input-label) { gap: 6px; }
+:root body .auth-field { margin-bottom: 12px; }
+
+/* Two-line selectors need a little more room than single-line fields. */
+:root body :is(.occasion-picker-trigger, .wardrobe-picker-trigger, .gender-picker-trigger) {
+  min-height: 44px;
+  padding: 5px 9px;
+  gap: 8px;
+  border-radius: 9px;
+}
+:root body :is(.occasion-picker-trigger, .wardrobe-picker-trigger) {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+}
+:root body :is(.occasion-picker-number, .wardrobe-picker-icon) {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+:root body :is(.occasion-picker-copy strong, .wardrobe-picker-copy strong, .gender-picker-copy strong) { font-size: 14px; line-height: 18px; }
+:root body :is(.occasion-picker-copy small, .wardrobe-picker-copy small, .gender-picker-copy > span) { font-size: 11px; line-height: 14px; }
+:root body :is(.occasion-picker-trigger, .wardrobe-picker-trigger, .gender-picker-trigger) > svg { width: 16px; height: 16px; }
+:root body :is(.occasion-picker-menu button, .wardrobe-picker-menu button,
+  .gender-picker-menu > button, .gender-picker-option, .swap-options > button) {
+  min-height: var(--control-height);
+  padding: 6px 8px;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+:root body .gender-picker-portrait { width: 30px; height: 36px; border-radius: 6px; }
+:root body .gender-picker-check { width: 20px; height: 20px; }
+:root body .swap-option-image { width: 40px; height: 40px; }
+:root body .swap-option-copy strong { font-size: 13px; }
+:root body .gender-options > button { grid-template-columns: 32px 1fr; gap: 7px; padding: 5px; border-radius: 8px; }
+:root body .gender-options .gender-thumb { width: 32px; height: 38px; }
+
+:root body :is(.studio-options > summary, .feature-details > summary) { min-height: var(--control-height); padding: 9px 10px; font-size: 13px; }
+:root body .studio-options > summary { min-height: 44px; }
+:root body .studio-options summary small { font-size: 11px; margin-top: 2px; }
+:root body .studio-control-scroll { gap: 14px; }
+:root body .studio-chips { gap: 6px; }
+:root body .studio-build-action { padding: 12px 16px; }
+:root body .studio-action-note { margin-top: 8px; font-size: 11px; }
+:root body .wardrobe-item-tools { gap: 8px; }
+:root body .wardrobe-item-tools a { width: fit-content; max-width: 100%; align-self: flex-start; font-size: 13px; }
+:root body .wardrobe-toolbar { padding: 10px 14px; }
+:root body :is(.item-actions-menu button, .settings-list button, .mobile-more section > a) {
+  min-height: var(--control-height);
+  padding: 7px 10px;
+  font-size: 13px;
+}
+:root body .nav-item { min-height: 42px; padding: 6px 10px; border-radius: 9px; }
+:root body .mobile-nav { min-height: 64px; padding-top: 5px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+:root body .mobile-nav > :is(a, button) { min-height: 46px; gap: 3px; font-size: 11px; border-radius: 9px; }
+:root body .mobile-nav svg { width: 18px; height: 18px; }
+:root body .upload-field { height: 128px; border-radius: 10px; }
+
+@media (max-width: 760px) {
+  :root { --control-height: 40px; --control-primary: 40px; --control-small: 36px; }
+  /* 16px prevents automatic input zoom on iOS, without inflating field height. */
+  :root body :is(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']):not([type='color']):not(.auth-field input), select, textarea) { font-size: 16px; }
+  :root body .wardrobe-item-tools select { font-size: 13px; }
+  :root body .wardrobe-item-tools a { padding-inline: 9px; font-size: 12px; }
+  :root body .header-actions .button.button { width: var(--control-small); padding: 0; font-size: 0; }
+  :root body .mobile-more { margin-bottom: 76px; }
+}
+
+:root body .auth-field input { font-size: 14px; }
+@media (max-width: 760px) { :root body .auth-field input { font-size: 16px; } }
+
+:root body .header-actions .button { white-space: nowrap; flex-shrink: 0; }
+:root body .mobile-nav { align-items: center; }
+:root body .mobile-nav > :is(a, button) { height: 46px; padding: 4px 0; line-height: 14px; }
+:root body .profile-avatar, :root body .profile-avatar .profile-hero-avatar { width: 64px; height: 64px; font-size: 22px; }
+:root body .profile-avatar > .avatar-edit-label { padding: 3px 6px; font-size: 10px; }
+:root body .upload-field { height: 104px; font-size: 14px; }
+:root body .upload-field > svg { width: 24px; height: 24px; }
+:root body .gender-options strong { font-size: 12px; }
+:root body .gender-options small { font-size: 10px; }
+:root body .piece-tools { flex-wrap: wrap; gap: 6px; }
+:root body .piece-tools button { flex: 1 1 auto; white-space: nowrap; }
+:root body .result-panel .piece-tools.piece-tools button { padding-inline: 8px; font-size: 12px; gap: 4px; }
+:root body .piece-tools button svg { width: 14px; height: 14px; flex-shrink: 0; }
+:root body :is(.occasion-picker-copy, .wardrobe-picker-copy) { gap: 0; }
+:root body .swap-options > button { padding-block: 5px; }
+:root body .swap-option-image { width: 32px; height: 32px; }
+:root body .swap-option-copy strong { line-height: 18px; }
+:root body .swap-option-copy small { font-size: 11px; line-height: 14px; }

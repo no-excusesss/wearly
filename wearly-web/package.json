@@ -1,0 +1,45 @@
+{
+  "name": "wearly-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:full": "node scripts/dev-stack.mjs",
+    "test:auth-layout": "node scripts/auth-layout-check.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:manual-add": "node scripts/manual-add-check.mjs",
+    "test:history": "node scripts/history-check.mjs",
+    "test:sneakers": "node scripts/sneaker-check.mjs",
+    "test:wardrobe-edit": "node scripts/wardrobe-edit-check.mjs",
+    "test:stylist": "node scripts/stylist-check.mjs",
+    "test:swap": "node scripts/swap-check.mjs",
+    "test:features": "node scripts/features-check.mjs",
+    "test:cloud": "node scripts/cloud-check.mjs",
+    "test:offline": "node scripts/offline-check.mjs",
+    "test:upgrade": "node scripts/upgrade-check.mjs",
+    "test:migration": "node scripts/migration-check.mjs",
+    "test:signup": "node scripts/signup-check.mjs",
+    "test:gender": "node scripts/gender-check.mjs",
+    "test:profile-ui": "node scripts/profile-ui-check.mjs",
+    "test:redesign": "node scripts/redesign-check.mjs",
+    "test:samples": "node scripts/sample-wardrobe-check.mjs",
+    "test:layout-refinement": "node scripts/layout-refinement-check.mjs",
+    "test:compact": "node scripts/compact-controls-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright-core": "^1.64.0",
+    "typescript": "^5.7.0"
+  }
+}

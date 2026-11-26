@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="#182235"/>
+  <path d="M12 19L22 45L32 24L42 45L52 19" stroke="#FF795E" stroke-width="5" stroke-linecap="square"/>
+  <path d="M17 19H25M39 19H47" stroke="#EDF4FF" stroke-width="3"/>
+  <text x="82" y="44" fill="#182235" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" letter-spacing="2">wearly</text>
+</svg>
